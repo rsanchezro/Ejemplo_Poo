@@ -1,10 +1,12 @@
 package com.example.ejemplo_poo
 
+import android.content.DialogInterface
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.Spinner
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -37,8 +39,42 @@ class MainActivity : AppCompatActivity() {
 
         mispinner=findViewById<Spinner>(R.id.spinner)
         findViewById<Button>(R.id.button_simular).setOnClickListener {
+            lateinit var mivehiculo: Vehiculo
             //1º Averiguar que elemento hay seleccionado en el spinner
-            mispinner.selectedItem
+            when(mispinner.selectedItem.toString()){
+                "Camion"->//Instancio el objeto de la clase camion
+                    mivehiculo=Camion("Scania","D140",2010,150,10.0)
+
+                "Moto"->
+                    mivehiculo= Motocicleta("Suzuki","S530",2012,260)
+                "Auto"->
+                    mivehiculo= Auto("Renault","Koleo",2020,200,5)
+            }
+            //Mostrar en un AlertDialogo todos los mensajes que se
+            //generan con la invocacion de los métodos arrancar, acelerar
+            //y detener
+            //Definimos el objeto que nos permitira definir el dialogo
+            var builderDialog= AlertDialog.Builder(this)
+            builderDialog.apply {
+                setTitle(mispinner.selectedItem.toString())
+                setMessage("${mivehiculo?.arrancar()}  ${mivehiculo?.acelerar()} " +
+                        " ${mivehiculo?.detener()}")
+                setPositiveButton("Aceptar",{d,which->
+                    if(which== DialogInterface.BUTTON_POSITIVE)
+                    {
+                        d.dismiss()
+                    }
+
+                })
+            }
+
+            //Muestro el AlertDialog
+            builderDialog.create().show()
+
+
+
+
+
 
         }
 
